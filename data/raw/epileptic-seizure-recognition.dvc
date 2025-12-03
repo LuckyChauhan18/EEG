@@ -1,0 +1,6 @@
+outs:
+- md5: 8d759a024de07c28da217f79463b5c14.dir
+  size: 7623837
+  nfiles: 1
+  hash: md5
+  path: epileptic-seizure-recognition
