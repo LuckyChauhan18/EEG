@@ -1,0 +1,24 @@
+stages:
+  kaggle_baseline_train:
+    cmd: python src/models/kaggle_baseline.py
+    deps:
+      - src/models/kaggle_baseline.py
+      - src/utils/logger.py
+      - src/utils/config.py
+      - config/config.yaml
+      - data/raw/epileptic-seizure-recognition
+    outs:
+      - models/baseline_random_forest.pkl
+
+  kaggle_processed_train:
+    cmd: python src/models/kaggle_processed_trainer.py
+    deps:
+      - src/models/kaggle_processed_trainer.py
+      - src/data/data_loader.py
+      - src/utils/logger.py
+      - src/utils/config.py
+      - config/config.yaml
+      - data/processed/kaggle
+    outs:
+      - models/processed_rf.pkl
+

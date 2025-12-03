@@ -1,0 +1,64 @@
+schema: '2.0'
+stages:
+  kaggle_baseline_train:
+    cmd: python src/models/kaggle_baseline.py
+    deps:
+    - path: config/config.yaml
+      hash: md5
+      md5: 097e7fff9d306fbe8f2d37ee90d2d14c
+      size: 192
+    - path: data/raw/epileptic-seizure-recognition
+      hash: md5
+      md5: 8d759a024de07c28da217f79463b5c14.dir
+      size: 7623837
+      nfiles: 1
+    - path: src/models/kaggle_baseline.py
+      hash: md5
+      md5: 33e5e2881eec729fbd4944a40b8ec1e1
+      size: 6169
+    - path: src/utils/config.py
+      hash: md5
+      md5: 6316db1c1d895623902a7847bbbb65a1
+      size: 745
+    - path: src/utils/logger.py
+      hash: md5
+      md5: 82970bd778fff4a3bdc366ee68947adb
+      size: 510
+    outs:
+    - path: models/baseline_random_forest.pkl
+      hash: md5
+      md5: 4da19e2877ec73c2b3bed59a41dcb40f
+      size: 3485705
+  kaggle_processed_train:
+    cmd: python src/models/kaggle_processed_trainer.py
+    deps:
+    - path: config/config.yaml
+      hash: md5
+      md5: 48db2996e87e56acdc79c30bed29e207
+      size: 240
+    - path: data/processed/kaggle
+      hash: md5
+      md5: 086f1de2f3e28cad475cac581345e16f.dir
+      size: 16468512
+      nfiles: 4
+    - path: src/data/data_loader.py
+      hash: md5
+      md5: 07babd81fc309a47073d805c52e59d57
+      size: 2047
+    - path: src/models/kaggle_processed_trainer.py
+      hash: md5
+      md5: 3b50b3e994a89e286d0e6bfd04a77f99
+      size: 3578
+    - path: src/utils/config.py
+      hash: md5
+      md5: 6316db1c1d895623902a7847bbbb65a1
+      size: 745
+    - path: src/utils/logger.py
+      hash: md5
+      md5: 82970bd778fff4a3bdc366ee68947adb
+      size: 510
+    outs:
+    - path: models/processed_rf.pkl
+      hash: md5
+      md5: 1bbcaea784f319117587e60358219eeb
+      size: 5225113
