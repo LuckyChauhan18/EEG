@@ -2,9 +2,12 @@ data:
   kaggle:
     base_dir: "data/raw/epileptic-seizure-recognition"
     filename: "data.csv"
+    processed_dir: "data/processed/kaggle"
 
 mlflow:
   experiment_kaggle_binary: "kaggle_binary_baseline"
 
 project:
   name: "EEG"
+
+
